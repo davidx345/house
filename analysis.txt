@@ -1,0 +1,15 @@
+House Price Prediction Analysis
+
+1. Algorithm Selection and Data Handling
+- Linear Regression & SVR: These algorithms rely on mathematical distances. If features are not scaled (e.g., YearBuilt is ~2000 while Bedrooms is ~3), the model will perform poorly. We applied StandardScaler to the input data for these two models to ensure convergence and accuracy.
+- Random Forest: As a tree-based ensemble, Random Forest splits data based on values rather than distances. It is robust to unscaled data, so we fed it the raw feature set to preserve interpretability.
+- Prophet: This is primarily a time-series forecasting library. To use it for house price prediction effectively, we treated the sale date ('MoSold' + 'YrSold') as the time axis ('ds') and added the house features (Area, Bedrooms) as "regressors." This allows Prophet to predict price based on both the market trend over time and the specific characteristics of the house.
+
+2. Evaluation Metrics
+- Mean Absolute Error (MAE): Represents the average dollar amount our prediction is off by. It is easy to interpret (e.g., "We are off by usually $20,000").
+- Mean Squared Error (MSE): Penalizes large errors more heavily than small ones. This is useful for identifying if a model is making occasional catastrophic predictions.
+- R-squared (R²): Indicates how well the model fits the variance of the data. A score of 1.0 is perfect; Random Forest typically scores highest here (often >0.85) as it captures non-linear relationships better than Linear Regression.
+
+3. Visualization Strategy
+- Scatter Plots: The standard visualization for regression. The red dashed line represents perfect prediction. Points closer to this line indicate better performance.
+- Confusion Matrix: Confusion matrices are strictly for classification tasks, not regression. To satisfy the requirement of visualizing a confusion matrix for house prices, we converted the continuous prices into binary categories ("High Price" vs "Low Price") based on the median. This allows us to see how well the model distinguishes between expensive and affordable properties.
